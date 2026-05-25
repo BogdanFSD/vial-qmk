@@ -23,7 +23,9 @@ def compute(expr):
 
 
 def _eval(node):
-    if isinstance(node, ast.Num):  # <number>
+    if isinstance(node, ast.Constant):  # <number> on Python 3.8+
+        return node.value
+    elif hasattr(ast, 'Num') and isinstance(node, ast.Num):  # <number> on older Python
         return node.n
     elif isinstance(node, ast.BinOp):  # <left> <operator> <right>
         return operators[type(node.op)](_eval(node.left), _eval(node.right))
